@@ -9,7 +9,7 @@ export default class UserPolicy extends BasePolicy {
   }
 
   view(currentUser: User, user: User): AuthorizerResponse {
-    return currentUser.isAdmin || currentUser.id === user.id
+    return currentUser.isAdmin || currentUser.uuid === user.uuid
   }
 
   create(currentUser: User): AuthorizerResponse {
@@ -17,11 +17,11 @@ export default class UserPolicy extends BasePolicy {
   }
 
   update(currentUser: User, user: User): AuthorizerResponse {
-    return currentUser.isAdmin || currentUser.id === user.id
+    return currentUser.isAdmin || currentUser.uuid === user.uuid
   }
 
   delete(currentUser: User, user: User): AuthorizerResponse {
-    return currentUser.isAdmin && currentUser.id !== user.id
+    return currentUser.isAdmin && currentUser.uuid !== user.uuid
   }
 
   invite(currentUser: User): AuthorizerResponse {

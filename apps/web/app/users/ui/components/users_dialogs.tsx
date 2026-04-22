@@ -3,9 +3,9 @@ import { UsersActionDialog } from '#users/ui/components/users_action_dialog'
 import { UsersDeleteDialog } from '#users/ui/components/users_delete_dialog'
 import { UsersInviteDialog } from '#users/ui/components/users_invite_dialog'
 import { UsersImpersonateDialog } from '#users/ui/components/users_impersonate_dialog'
-import { Role } from '#users/ui/components/users_types'
+import type { Data } from '@generated/data'
 
-export function UsersDialogs({ roles }: { roles: Role[] }) {
+export function UsersDialogs({ roles }: { roles: Data.Users.Role[] }) {
   const { open, setOpen, currentRow, setCurrentRow } = useUsers()
   return (
     <>
@@ -26,7 +26,7 @@ export function UsersDialogs({ roles }: { roles: Role[] }) {
       {currentRow && (
         <>
           <UsersImpersonateDialog
-            key={`user-impersonate-${currentRow.id}`}
+            key={`user-impersonate-${currentRow.uuid}`}
             open={open === 'impersonate'}
             onOpenChange={(state) => {
               setOpen(state ? 'impersonate' : null)
@@ -40,7 +40,7 @@ export function UsersDialogs({ roles }: { roles: Role[] }) {
           />
 
           <UsersActionDialog
-            key={`user-edit-${currentRow.id}`}
+            key={`user-edit-${currentRow.uuid}`}
             roles={roles}
             open={open === 'edit'}
             onOpenChange={(state) => {
@@ -55,7 +55,7 @@ export function UsersDialogs({ roles }: { roles: Role[] }) {
           />
 
           <UsersDeleteDialog
-            key={`user-delete-${currentRow.id}`}
+            key={`user-delete-${currentRow.uuid}`}
             open={open === 'delete'}
             onOpenChange={(state) => {
               setOpen(state ? 'delete' : null)

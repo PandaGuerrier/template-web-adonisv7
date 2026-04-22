@@ -35,8 +35,6 @@ import { MailPlus, Send } from 'lucide-react'
 
 import type { Data } from '@generated/data'
 
-import Roles from '#users/enums/role'
-
 interface Props {
   roles: Role[]
   currentRow?: Data.Users.User
@@ -45,13 +43,15 @@ interface Props {
 }
 
 export function UsersInviteDialog({ roles, open, onOpenChange }: Props) {
+  const defaultRoleUuid = roles[0]?.value ?? ''
+
   const { data, setData, errors, post, progress, clearErrors, reset } = useForm<{
     email: string
-    roleId: string
+    roleUuid: string
     description: string | null
   }>({
     email: '',
-    roleId: String(Roles.USER),
+    roleUuid: defaultRoleUuid,
     description: '',
   })
 
@@ -111,8 +111,8 @@ export function UsersInviteDialog({ roles, open, onOpenChange }: Props) {
 
             <Field>
               <FieldLabel htmlFor="role">{t('users.invite.form.role.label')}</FieldLabel>
-              <Select value={data.roleId} onValueChange={(value) => setData('roleId', value)}>
-                <SelectTrigger className={errors?.roleId ? 'border-destructive' : ''}>
+              <Select value={data.roleUuid} onValueChange={(value) => setData('roleUuid', value)}>
+                <SelectTrigger className={errors?.roleUuid ? 'border-destructive' : ''}>
                   <SelectValue placeholder={t('users.invite.form.role.placeholder')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -130,7 +130,7 @@ export function UsersInviteDialog({ roles, open, onOpenChange }: Props) {
                   </SelectGroup>
                 </SelectContent>
               </Select>
-              <FieldErrorBag errors={errors} field="roleId" />
+              <FieldErrorBag errors={errors} field="roleUuid" />
             </Field>
 
             <Field>

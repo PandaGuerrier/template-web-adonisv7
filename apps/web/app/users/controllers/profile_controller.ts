@@ -9,7 +9,7 @@ import { updateProfileValidator } from '#users/validators'
 
 export default class ProfileController {
   public async show({ auth, inertia }: HttpContext) {
-    await User.preComputeUrls(auth.user!)
+    await User.computeAvatarUrl(auth.user!)
 
     return inertia.render('users/profile', {
       profile: UserTransformer.transform(auth.user!),
@@ -19,7 +19,7 @@ export default class ProfileController {
   public async handle({ auth, request, response }: HttpContext) {
     const { avatar, ...payload } = await request.validateUsing(updateProfileValidator)
 
-    const user = await User.findOrFail(auth.user!.id)
+    const user = await User.findOrFail(auth.user!.uuid)
 
     if (avatar) {
       user.avatar = await attachmentManager.createFromFile(avatar)

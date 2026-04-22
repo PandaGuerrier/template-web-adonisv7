@@ -1,8 +1,10 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { randomUUID } from 'node:crypto'
 
+import Role from '#users/models/role'
 import User from '#users/models/user'
 
+import RoleTransformer from '#users/transformers/role_transformer'
 import UserTransformer from '#users/transformers/user_transformer'
 
 import UserPolicy from '#users/policies/user_policy'
@@ -31,14 +33,18 @@ export default class UsersController {
     }
 
     if (Array.isArray(roleIds) && roleIds.length > 0) {
-      query.andWhereIn('role_id', roleIds)
+      query.andWhereIn('role_uuid', roleIds)
     }
 
-    const users = await query.preload('role').paginate(page, limit)
+    const [users, roles] = await Promise.all([
+      query.preload('role').paginate(page, limit),
+      Role.all(),
+    ])
 
     const usersData = users.all()
     return inertia.render('users/index', {
       users: UserTransformer.paginate(usersData, users.getMeta()),
+      roles: RoleTransformer.transform(roles),
       q: querySearch,
       selectedRoles: roleIds,
     })

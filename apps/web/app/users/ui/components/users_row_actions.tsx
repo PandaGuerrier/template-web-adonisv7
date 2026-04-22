@@ -31,7 +31,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps<Data.Users
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
-        {user.id !== row.original.id && (
+        {user.uuid !== row.original.uuid && (
           <DropdownMenuItem
             onClick={() => {
               setCurrentRow(row.original)

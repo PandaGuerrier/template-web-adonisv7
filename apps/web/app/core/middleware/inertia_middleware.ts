@@ -29,7 +29,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
 
     if (auth?.user) {
       const user = auth.user
-      await User.preComputeUrls(user)
+      await User.computeAvatarUrl(user)
 
       abilities = await new AbilitiesService().getAllAbilities(user)
     }

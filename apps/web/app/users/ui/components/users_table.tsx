@@ -28,16 +28,14 @@ interface DataTableProps {
   }
   roles: Role[]
   q: string | undefined
-  selectedRoles: number[]
+  selectedRoles: string[]
 }
 
 export default function UsersTable({ users, roles, q, selectedRoles }: DataTableProps) {
   const { t } = useTranslation()
 
   const [querySearch, setQuerySearch] = React.useState(q || '')
-  const [roleIds, setRoleIds] = React.useState<string[]>(
-    selectedRoles ? selectedRoles.map(String) : []
-  )
+  const [roleIds, setRoleIds] = React.useState<string[]>(selectedRoles ?? [])
 
   const remoteTableOptions = useDataTable({
     data: users,
@@ -77,24 +75,20 @@ export default function UsersTable({ users, roles, q, selectedRoles }: DataTable
       accessorKey: 'email',
     },
     {
-      accessorKey: 'roleId',
-      accessorFn: (user) => String(user.roleId),
+      accessorKey: 'roleUuid',
+      accessorFn: (user) => user.roleUuid ?? '',
       header: t('users.index.table.columns.role'),
       cell: ({ row }) => {
-        const { roleId } = row.original
-        const role = roles.find((role) => role.value === String(roleId))
+        const { roleUuid } = row.original
+        const role = roles.find((r) => r.value === roleUuid)
 
         if (!role) {
           return null
         }
 
-        const userRole = roles.find(({ value }) => value === String(roleId))
-
         return (
           <div className="flex gap-x-2 items-center">
-            {userRole && userRole.icon && (
-              <userRole.icon size={16} className="text-muted-foreground" />
-            )}
+            {role.icon && <role.icon size={16} className="text-muted-foreground" />}
             <span className="capitalize text-sm">{role.label}</span>
           </div>
         )

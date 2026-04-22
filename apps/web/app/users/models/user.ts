@@ -55,6 +55,10 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @hasMany(() => ResetPasswordToken)
   declare resetPasswordTokens: HasMany<typeof ResetPasswordToken>
 
+  get isAdmin(): boolean {
+    return this.role?.permissions?.some((p) => p === 'user:manage') ?? false
+  }
+
   public static async computeAvatarUrl(user: User) {
     if (!user.avatar) {
       return

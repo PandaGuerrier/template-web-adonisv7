@@ -22,7 +22,7 @@ export default class PasswordResetService {
     await this.deleteTokens(user)
 
     const resetToken = await ResetPasswordToken.updateOrCreate(
-      { userId: user.id },
+      { userUuid: user.uuid },
       {
         token,
         expiresAt,
@@ -32,15 +32,14 @@ export default class PasswordResetService {
   }
 
   async getToken(token: string) {
-    const resetToken = await ResetPasswordToken.query()
+    return await ResetPasswordToken.query()
       .where('token', token)
       .andWhere('expires_at', '>', DateTime.now().toSQL())
       .first()
-    return resetToken
   }
 
   async deleteTokens(user: User) {
-    await ResetPasswordToken.query().where('userId', user.id).delete()
+    await ResetPasswordToken.query().where('user_uuid', user.uuid).delete()
   }
 
   async clearRateLimits(ip: string, email: string) {

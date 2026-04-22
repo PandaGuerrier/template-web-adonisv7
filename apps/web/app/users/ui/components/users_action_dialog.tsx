@@ -3,7 +3,6 @@ import React from 'react'
 
 import { useTranslation } from '#common/ui/hooks/use_translation'
 import { urlFor } from '~/app/client'
-import { Role } from '#users/ui/components/users_types'
 
 import { Button } from '@workspace/ui/components/button'
 import {
@@ -34,7 +33,7 @@ import { toast } from '@workspace/ui/hooks/use-toast'
 import type { Data } from '@generated/data'
 
 interface Props {
-  roles: Role[]
+  roles: Data.Users.Role[]
   currentRow?: Data.Users.User
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -43,13 +42,15 @@ interface Props {
 export function UsersActionDialog({ roles, currentRow, open, onOpenChange }: Props) {
   const { t } = useTranslation()
 
+  console.log(roles)
+
   const isEdit = !!currentRow
-  const defaultRole = roles.find((r) => r.value === String(currentRow?.roleUuid)) || roles[0]
+  const defaultRole = roles.find((role) => role.name === 'Utilisateur') || roles[0]
 
   const { data, setData, errors, post, put, progress, clearErrors, reset } = useForm({
     fullName: currentRow && currentRow.fullName ? currentRow.fullName : '',
     email: currentRow ? currentRow.email : '',
-    roleUuid: currentRow ? String(currentRow.roleUuid) : defaultRole.value,
+    roleUuid: currentRow ? String(currentRow.roleUuid) : defaultRole.uuid,
     password: '',
     passwordConfirmation: '',
   })
@@ -133,10 +134,9 @@ export function UsersActionDialog({ roles, currentRow, open, onOpenChange }: Pro
                   <SelectGroup>
                     {roles.map((role) => {
                       return (
-                        <SelectItem key={role.value} value={role.value}>
+                        <SelectItem key={role.uuid} value={role.uuid}>
                           <span className="flex gap-x-2 items-center">
-                            {role.icon && <role.icon size={16} className="text-muted-foreground" />}
-                            <span className="capitalize text-sm">{role.label}</span>
+                            <span className="capitalize text-sm">{role.name}</span>
                           </span>
                         </SelectItem>
                       )
@@ -144,7 +144,7 @@ export function UsersActionDialog({ roles, currentRow, open, onOpenChange }: Pro
                   </SelectGroup>
                 </SelectContent>
               </Select>
-              <FieldErrorBag errors={errors} field="roleId" />
+              <FieldErrorBag errors={errors} field="roleUuid" />
             </Field>
 
             <Field>

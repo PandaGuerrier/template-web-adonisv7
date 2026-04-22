@@ -11,7 +11,7 @@ export default class ImpersonatesController {
 
     await bouncer.with(ImpersonatePolicy).authorize('create', impersonatedUser)
 
-    session.put('originalUserId', auth.user!.id)
+    session.put('originalUserId', auth.user!.uuid)
     await auth.use('web').login(impersonatedUser)
 
     return response.redirect().toRoute(afterAuthRedirectRoute)

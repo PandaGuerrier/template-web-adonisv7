@@ -8,7 +8,7 @@ export const createUserValidator = vine.compile(
   vine.object({
     fullName: vine.string().trim().minLength(3).maxLength(255),
     email: vine.string().email().toLowerCase().trim().unique({ table: 'users', column: 'email' }),
-    roleId: vine.number().exists({ table: 'roles', column: 'id' }),
+    roleUuid: vine.string().uuid().exists({ table: 'roles', column: 'uuid' }),
     password: vine
       .string()
       .minLength(8)
@@ -24,7 +24,7 @@ export const updateProfileValidator = vine.compile(
     avatar: vine
       .file({
         extnames: ['png', 'jpg', 'jpeg', 'gif'],
-        size: 1 * 1024 * 1024,
+        size: 1024 * 1024,
       })
       .nullable(),
   })
@@ -33,7 +33,7 @@ export const updateProfileValidator = vine.compile(
 export const listUserValidator = vine.compile(
   vine.object({
     ...baseSearchValidator.getProperties(),
-    roleIds: vine.array(vine.number().exists({ table: 'roles', column: 'id' })).optional(),
+    roleIds: vine.array(vine.string().uuid().exists({ table: 'roles', column: 'uuid' })).optional(),
   })
 )
 
@@ -47,7 +47,7 @@ export const inviteUserValidator = vine.compile(
   vine.object({
     email: vine.string().email().toLowerCase().trim().unique({ table: 'users', column: 'email' }),
     description: vine.string().trim().optional(),
-    roleId: vine.number().exists({ table: 'roles', column: 'id' }),
+    roleUuid: vine.string().uuid().exists({ table: 'roles', column: 'uuid' }),
   })
 )
 
@@ -61,7 +61,7 @@ export const updatePasswordValidator = vine.compile(
   })
 )
 
-export const editUserValidator = vine.withMetaData<{ userId: number }>().compile(
+export const editUserValidator = vine.withMetaData<{ userId: string }>().compile(
   vine.object({
     fullName: vine.string().trim().minLength(3).maxLength(255),
     email: vine
@@ -72,11 +72,11 @@ export const editUserValidator = vine.withMetaData<{ userId: number }>().compile
       .unique(async (_, value, field) => {
         const row = await User.query()
           .where('email', value)
-          .whereNot('id', field.meta.userId)
+          .whereNot('uuid', field.meta.userId)
           .first()
-        return row ? false : true
+        return !row
       }),
-    roleId: vine.number().exists({ table: 'roles', column: 'id' }),
+    roleUuid: vine.string().uuid().exists({ table: 'roles', column: 'uuid' }),
     password: vine
       .string()
       .minLength(8)

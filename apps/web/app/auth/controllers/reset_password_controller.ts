@@ -46,7 +46,7 @@ export default class ResetPasswordController {
     /**
      * Handle the password reset request.
      */
-    const user = await User.findOrFail(token.userId)
+    const user = await User.findOrFail(token.userUuid)
     user.password = validatedData.password
     await user.save()
 

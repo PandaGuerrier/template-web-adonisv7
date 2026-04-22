@@ -23,7 +23,7 @@ export function UsersImpersonateDialog({ open, onOpenChange, currentRow }: Props
   const { t } = useTranslation()
 
   const handleImpersonate = () => {
-    post(urlFor('users.impersonate.handle', { id: currentRow.id }), {
+    post(urlFor('users.impersonate.handle', { id: currentRow.uuid }), {
       preserveScroll: true,
       onSuccess: () => {
         onOpenChange(false)
@@ -52,7 +52,7 @@ export function UsersImpersonateDialog({ open, onOpenChange, currentRow }: Props
               i18nKey="users.impersonate.description"
               values={{
                 email: currentRow.email,
-                role: t(`users.roles.${currentRow.roleId}.name`),
+                role: currentRow.role?.name ?? '',
               }}
               components={{
                 strong1: <span className="font-bold" />,

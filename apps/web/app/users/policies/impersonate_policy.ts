@@ -5,6 +5,6 @@ import type User from '#users/models/user'
 
 export default class ImpersonatePolicy extends BasePolicy {
   create(currentUser: User, user: User): AuthorizerResponse {
-    return currentUser.isAdmin && currentUser.id !== user.id
+    return currentUser.isAdmin && currentUser.uuid !== user.uuid
   }
 }

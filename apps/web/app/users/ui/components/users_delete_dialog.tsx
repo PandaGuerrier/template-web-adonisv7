@@ -29,7 +29,7 @@ export function UsersDeleteDialog({ open, onOpenChange, currentRow }: Props) {
   const handleDelete = () => {
     if (value.trim() !== currentRow.email) return
 
-    destroy(urlFor('users.destroy', { id: currentRow.id }), {
+    destroy(urlFor('users.destroy', { id: currentRow.uuid }), {
       preserveScroll: true,
       onSuccess: () => {
         onOpenChange(false)
@@ -57,7 +57,7 @@ export function UsersDeleteDialog({ open, onOpenChange, currentRow }: Props) {
           <p className="mb-2">
             <Trans
               i18nKey="users.delete.description"
-              values={{ email: currentRow.email, role: t(`users.roles.${currentRow.roleId}.name`) }}
+              values={{ email: currentRow.email, role: currentRow.role?.name ?? '' }}
               components={{
                 strong1: <span className="font-bold" />,
                 strong2: <span className="font-bold" />,

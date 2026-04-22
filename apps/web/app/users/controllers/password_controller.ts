@@ -12,7 +12,7 @@ export default class PasswordController {
   public async handle({ auth, request, response }: HttpContext) {
     const payload = await request.validateUsing(updatePasswordValidator)
 
-    const user = await User.findOrFail(auth.user!.id)
+    const user = await User.findOrFail(auth.user!.uuid)
 
     user.merge({
       ...payload,

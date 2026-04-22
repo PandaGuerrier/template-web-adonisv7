@@ -10,7 +10,7 @@ import { createTokenValidator } from '#users/validators'
 
 export default class TokensController {
   async index({ auth, bouncer, inertia }: HttpContext) {
-    const user = await User.findOrFail(auth.user!.id)
+    const user = await User.findOrFail(auth.user!.uuid)
 
     await bouncer.with(TokenPolicy).authorize('viewList')
 
@@ -22,7 +22,7 @@ export default class TokensController {
   }
 
   async store({ auth, bouncer, request }: HttpContext) {
-    const user = await User.findOrFail(auth.user!.id)
+    const user = await User.findOrFail(auth.user!.uuid)
 
     await bouncer.with(TokenPolicy).authorize('create')
 
@@ -39,7 +39,7 @@ export default class TokensController {
   }
 
   async destroy({ auth, params, response }: HttpContext) {
-    const user = await User.findOrFail(auth.user!.id)
+    const user = await User.findOrFail(auth.user!.uuid)
     await User.accessTokens.delete(user, params.id)
 
     return response.redirect().toRoute('tokens.index')

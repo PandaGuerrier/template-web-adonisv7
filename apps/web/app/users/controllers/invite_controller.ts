@@ -20,7 +20,7 @@ export default class InviteController {
 
     const user = await User.create({
       email: payload.email,
-      roleId: payload.roleId,
+      roleUuid: payload.roleUuid,
     })
 
     await user.save()
